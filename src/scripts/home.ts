@@ -1,5 +1,33 @@
 import { isSupabaseConfigured, supabase } from "../lib/supabase";
-import { formatSessionDate } from "../lib/dates";
+import { currentEasternDate, formatSessionDate } from "../lib/dates";
+
+// Keep the static homepage current between deployments, using Emory's date.
+function refreshUpcomingMeetings() {
+  const today = currentEasternDate();
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-home-session]")];
+  const nextIndex = cards.findIndex((card) => (card.dataset.date ?? "") >= today);
+  cards.forEach((card, index) => {
+    card.hidden = index !== nextIndex;
+  });
+  document
+    .querySelectorAll<HTMLElement>("[data-home-preview-session]")
+    .forEach((row, index) => {
+      row.hidden = nextIndex === -1 || index < nextIndex || index >= nextIndex + 3;
+      row.classList.toggle("meeting-row-next", index === nextIndex);
+      const label = row.querySelector<HTMLElement>(".next-meeting-label");
+      if (label) label.hidden = index !== nextIndex;
+    });
+  const empty = document.querySelector<HTMLElement>("[data-home-no-upcoming]");
+  if (empty) empty.hidden = nextIndex !== -1;
+  const preview = document.querySelector<HTMLElement>("[data-home-preview]");
+  if (preview) preview.hidden = nextIndex === -1;
+}
+
+refreshUpcomingMeetings();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshUpcomingMeetings();
+});
+window.setInterval(refreshUpcomingMeetings, 60_000);
 
 type ActivePoll = {
   title: string;

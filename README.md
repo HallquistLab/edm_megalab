@@ -40,6 +40,8 @@ If the former date is reused by a new event, its date-based URL belongs to that 
 
 ## Local preview
 
+The homepage chooses its next meeting and three upcoming sessions in Eastern time when loaded, and refreshes them while the page remains open or is revisited. Date changes do not require a deployment. Past meetings remain available in the schedule and materials archive.
+
 Requires Node.js 24 or later.
 
 ```bash

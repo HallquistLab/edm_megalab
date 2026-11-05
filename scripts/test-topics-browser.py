@@ -384,5 +384,36 @@ with sync_playwright() as playwright:
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'homepage speaker preview mobile overflow'
     assert not errors, errors
     context.close()
+    # The same static homepage must roll forward without a new deployment.
+    context, page, state, errors = setup()
+    page.clock.install(time='2026-11-05T17:00:00Z')
+    page.goto(site_url + '/')
+    card = page.locator('[data-home-session]:visible')
+    expect(card).to_have_count(1)
+    expect(card).to_have_attribute('data-date', '2026-11-06')
+    expect(card).to_contain_text('Michael Treadway and Phil Kragel')
+    expect(card).to_contain_text('12 p.m.–1:30 p.m.')
+    expect(page.locator('[data-home-preview-session]:visible')).to_have_count(3)
+    expect(page.locator('[data-home-preview-session]:visible').first).to_have_attribute('data-date', '2026-11-06')
+    expect(page.locator('[data-home-session][data-date="2026-10-30"]')).to_be_hidden()
+    # At 03:00 UTC on November 7 it is still November 6 in Atlanta.
+    page.clock.set_fixed_time('2026-11-07T03:00:00Z')
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(card).to_have_attribute('data-date', '2026-11-06')
+    page.clock.set_fixed_time('2026-11-07T05:01:00Z')
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(card).to_have_attribute('data-date', '2026-11-09')
+    expect(card).to_contain_text('1 p.m.–2:30 p.m.')
+    expect(page.locator('[data-home-preview-session]:visible').first).to_have_attribute('data-date', '2026-11-09')
+    # Loading a previously built page must also choose the right session.
+    page.reload()
+    expect(card).to_have_attribute('data-date', '2026-11-09')
+    page.clock.set_fixed_time('2027-05-01T16:00:00Z')
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(card).to_have_count(0)
+    expect(page.locator('[data-home-no-upcoming]')).to_be_visible()
+    expect(page.locator('[data-home-preview]')).to_be_hidden()
+    assert not errors, errors
+    context.close()
     browser.close()
 print('Topics browser tests passed: sign-in, suggestions, vote/unvote, coordinator sorting and status filters, draft preservation/discard/navigation warnings, save and refresh recovery, moderation and restoration, reciprocal meeting links, privacy on sign-out, and mobile layout.')

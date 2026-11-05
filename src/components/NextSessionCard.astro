@@ -1,0 +1,54 @@
+---
+import { formatDate, sessionTimeLabel, weekday } from "../lib/content";
+import type { Session } from "../types";
+import site from "../data/site.json";
+
+interface Props {
+  session: Session;
+  index: number;
+  total: number;
+  hidden: boolean;
+}
+const { session, index, total, hidden } = Astro.props;
+const [month, day] = formatDate(session.date).toUpperCase().split(" ");
+const featuredReading =
+  session.type === "article"
+    ? session.readings.find((reading) => reading.title)
+    : undefined;
+const titleId = `next-session-title-${session.id}`;
+---
+
+<aside
+  class="next-card"
+  data-home-session
+  data-date={session.date}
+  hidden={hidden}
+  aria-labelledby={titleId}
+>
+  <div class="card-kicker">
+    <span>Next session</span><span>Meeting {index + 1} of {total}</span>
+  </div>
+  <div class="date-block">
+    <strong>{day}</strong><span
+      >{month}<br />{weekday(session.date).slice(0, 3).toUpperCase()}</span
+    >
+  </div>
+  <p class="session-type">{session.typeLabel}</p>
+  <h2 id={titleId}>{session.title}</h2>
+  <p>{session.description}</p>
+  {
+    featuredReading && (
+      <a class="next-reading" href={featuredReading.url}>
+        <span>Featured article</span>
+        <strong>{featuredReading.title}</strong>
+        <small>
+          {featuredReading.authors} · {featuredReading.journal}
+        </small>
+      </a>
+    )
+  }
+  <div class="session-meta">
+    <span>{sessionTimeLabel(session)}</span>
+    <span>{session.location ?? site.location ?? "Location to be confirmed"}</span>
+  </div>
+</aside>
