@@ -74,6 +74,7 @@ const speakers = [
   ["2026-11-09", "Shari Hamm", "13:00", "14:30", "1 p.m.–2:30 p.m."],
   ["2026-11-20", "Amrita Lamba", "12:00", "13:30", "12 p.m.–1:30 p.m."],
   ["2026-12-04", "Ashley Watts", "12:00", "13:30", "12 p.m.–1:30 p.m."],
+  ["2026-12-11", "Xiaosi Gu, Ph.D.", "14:30", "15:30", "2:30 p.m.–3:30 p.m."],
   ["2027-02-17", "Şerife Tekin", null, null, "Time to be announced"],
 ];
 assert.equal(
@@ -142,8 +143,11 @@ assert.equal(
 );
 assert.ok(!schedule.some((s) => s.date === "2026-11-27"), "Avoid Thanksgiving recess");
 assert.ok(
-  !schedule.some((s) => s.date >= "2026-12-10" && s.date <= "2026-12-19"),
-  "Avoid fall exams",
+  !schedule.some(
+    (s) =>
+      s.date >= "2026-12-10" && s.date <= "2026-12-19" && s.id !== "2026-12-11-xiaosi-gu",
+  ),
+  "Keep the exam period clear apart from Xiaosi Gu’s talk",
 );
 console.log(
   "Verified speaker events, event-specific times, unknown-time save-the-dates, complete abstracts, UTF-8 calendars, and stable identities after rescheduling.",

@@ -203,6 +203,32 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:2026-12-11-xiaosi-gu@edm-megalab.emory.edu
+DTSTAMP:20261210T120000Z
+DTSTART;TZID=America/New_York:20261211T143000
+DTEND;TZID=America/New_York:20261211T153000
+SUMMARY:Advancing computational psychiatry through a socio-ecological lens 
+ — Emory Decision-Making Megalab
+DESCRIPTION:External speaker. Xiaosi Gu will discuss how computational soci
+ al neuroscience can connect neural mechanisms across scales and inform tre
+ atments for neuropsychiatric disorders. Abstract: Computational approaches
+  continue to gain momentum across basic and translational neuroscience\; y
+ et the oversimplification in many existing paradigms and models may limit 
+ their ecological validity and ultimately\, clinical relevance. In this tal
+ k\, I will use the emerging field of computational social neuroscience as 
+ an example to demonstrate how ecologically grounded paradigms and models m
+ ay help us link neural mechanisms across molecules\, cells\, and circuits 
+ in living humans\, eventually informing and improving interventions and tr
+ eatments of neuropsychiatric disorders.  Speaker: Xiaosi Gu\, Ph.D. (Profe
+ ssor\, Psychiatry & Biomedical Informatics and Data Science · Yale School
+  of Medicine). Speaker profile: https://medicine.yale.edu/profile/xiaosi-g
+ u/. Location: PAIS 280.
+LOCATION:PAIS 280
+URL:https://hallquistlab.github.io/edm_megalab/meetings/2026-12-11/
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:2026-11-20-wip-2@edm-megalab.emory.edu
 DTSTAMP:20261029T120000Z
 DTSTART;TZID=America/New_York:20270122T103000

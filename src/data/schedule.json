@@ -201,6 +201,23 @@
     "endTime": "13:30"
   },
   {
+    "id": "2026-12-11-xiaosi-gu",
+    "date": "2026-12-11",
+    "semester": "Fall 2026",
+    "type": "external-speaker",
+    "typeLabel": "External speaker",
+    "title": "Advancing computational psychiatry through a socio-ecological lens",
+    "description": "Xiaosi Gu will discuss how computational social neuroscience can connect neural mechanisms across scales and inform treatments for neuropsychiatric disorders.",
+    "presenter": "Xiaosi Gu, Ph.D.",
+    "presenterAffiliation": "Professor, Psychiatry & Biomedical Informatics and Data Science · Yale School of Medicine",
+    "presenterUrl": "https://medicine.yale.edu/profile/xiaosi-gu/",
+    "location": "PAIS 280",
+    "startTime": "14:30",
+    "endTime": "15:30",
+    "readings": [],
+    "abstract": "Computational approaches continue to gain momentum across basic and translational neuroscience; yet the oversimplification in many existing paradigms and models may limit their ecological validity and ultimately, clinical relevance. In this talk, I will use the emerging field of computational social neuroscience as an example to demonstrate how ecologically grounded paradigms and models may help us link neural mechanisms across molecules, cells, and circuits in living humans, eventually informing and improving interventions and treatments of neuropsychiatric disorders."
+  },
+  {
     "id": "2026-11-20-wip-2",
     "date": "2027-01-22",
     "semester": "Spring 2027",
